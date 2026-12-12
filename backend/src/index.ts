@@ -94,6 +94,11 @@ const app = new Elysia({ serve: { maxRequestBodySize: 32 * 1024 } })
     set.status = 500;
     return { ok: false, error: "Something went wrong. Please try again." };
   })
+  .get("/", () => ({
+    ok: true,
+    service: "Solenne Residences API",
+    endpoints: { health: "GET /api/health", bookViewing: "POST /api/viewings" },
+  }))
   .get("/api/health", () => ({ ok: true, service: "solenne-api", time: new Date().toISOString() }))
   .post(
     "/api/viewings",
