@@ -7,7 +7,8 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "allowJs": true,
-    "types": ["bun"],
+    // No explicit "types": every installed @types package (bun, node, nodemailer) is
+    // included automatically, and Vercel's builder does not fail on the lookup.
 
     // Bundler mode
     "moduleResolution": "bundler",
