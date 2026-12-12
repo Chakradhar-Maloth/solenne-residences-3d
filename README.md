@@ -84,6 +84,17 @@ bun run dev                  # http://localhost:3000
 
 For production: `bun run build && bun run start` in `frontend/`, and `bun run start` in `backend/`. Set `NEXT_PUBLIC_API_URL` to the public URL of the API and `CORS_ORIGIN` to the public URL of the site.
 
+## Deploying to Vercel
+
+Create two Vercel projects from the same repository:
+
+| Project | Root Directory | Environment variables |
+| --- | --- | --- |
+| API | `backend` | everything from `backend/.env.example` (`SMTP_*`, `SALES_INBOX`, …) with `CORS_ORIGIN` set to the frontend URL |
+| Website | `frontend` | `NEXT_PUBLIC_API_URL` set to the API URL (no trailing slash) |
+
+The backend runs as a Vercel Function on the Bun runtime (`backend/vercel.json`, which is in beta on Vercel). Vercel picks up the app exported from `src/index.ts`. Locally the same file starts its own server. The rate limiter keeps counts in memory, so on serverless it is best-effort: each function instance counts separately.
+
 ## API
 
 `POST /api/viewings` (JSON)

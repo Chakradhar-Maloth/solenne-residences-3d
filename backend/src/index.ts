@@ -166,11 +166,16 @@ const app = new Elysia({ serve: { maxRequestBodySize: 32 * 1024 } })
       return { ok: true, confirmationSent };
     },
     { body: ViewingBody },
-  )
-  .listen(config.port);
+  );
 
-console.info(`[api] Solenne API listening on http://localhost:${app.server?.port}`);
-console.info(`[api] CORS origins: ${config.corsOrigins.join(", ")}`);
-verifySmtp().then((ok) => console.info(`[mail] SMTP ${ok ? "ready" : "NOT ready, check SMTP_* variables"}`));
+// Locally (bun run dev / start) we run our own server. On Vercel the platform
+// serves the exported app as a function, and port listeners are not supported.
+if (!config.onVercel) {
+  app.listen(config.port);
+  console.info(`[api] Solenne API listening on http://localhost:${app.server?.port}`);
+  console.info(`[api] CORS origins: ${config.corsOrigins.join(", ")}`);
+  verifySmtp().then((ok) => console.info(`[mail] SMTP ${ok ? "ready" : "NOT ready, check SMTP_* variables"}`));
+}
 
+export default app;
 export type App = typeof app;

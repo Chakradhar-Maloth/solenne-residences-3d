@@ -34,8 +34,10 @@ export const config = {
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),
-  /** Only trust X-Forwarded-For when running behind a known reverse proxy. */
-  trustProxy: bool("TRUST_PROXY", false),
+  /** True when running as a Vercel Function (Vercel sets VERCEL=1). */
+  onVercel: Boolean(process.env.VERCEL),
+  /** Only trust X-Forwarded-For behind a known proxy. Vercel's edge sets it reliably. */
+  trustProxy: bool("TRUST_PROXY", Boolean(process.env.VERCEL)),
 
   smtp: {
     host: optional("SMTP_HOST", "smtp.gmail.com"),
